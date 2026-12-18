@@ -12,7 +12,8 @@ public class AppUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    /** Identifiant de connexion : l'email du citoyen ("admin" pour l'administrateur). */
+    @Column(nullable = false, unique = true, length = 120)
     private String username;
 
     @Column(nullable = false)
@@ -27,6 +28,13 @@ public class AppUser {
 
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    /** Dernière connexion (null = jamais connecté). */
+    private LocalDateTime lastLoginAt;
+
+    /** Nombre de connexions (inscription comprise). */
+    @Column(nullable = false, columnDefinition = "INT NOT NULL DEFAULT 0")
+    private int loginCount;
 
     public AppUser() {
     }
@@ -48,4 +56,12 @@ public class AppUser {
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getLastLoginAt() { return lastLoginAt; }
+    public int getLoginCount() { return loginCount; }
+
+    /** Enregistre une connexion réussie. */
+    public void recordLogin() {
+        this.lastLoginAt = LocalDateTime.now();
+        this.loginCount++;
+    }
 }

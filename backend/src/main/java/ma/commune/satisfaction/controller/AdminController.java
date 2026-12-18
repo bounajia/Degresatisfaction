@@ -1,5 +1,6 @@
 package ma.commune.satisfaction.controller;
 
+import ma.commune.satisfaction.dto.StatisticsDtos.AccountDto;
 import ma.commune.satisfaction.dto.StatisticsDtos.PageDto;
 import ma.commune.satisfaction.dto.StatisticsDtos.ResponseSummaryDto;
 import ma.commune.satisfaction.dto.StatisticsDtos.StatisticsDto;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 /** Réservé au rôle ADMIN (voir SecurityConfig). */
 @RestController
@@ -31,6 +33,12 @@ public class AdminController {
     public PageDto<ResponseSummaryDto> responses(@RequestParam(defaultValue = "0") int page,
                                                  @RequestParam(defaultValue = "20") int size) {
         return statisticsService.getResponses(page, size);
+    }
+
+    /** Comptes et leurs accès (dernière connexion, nombre de connexions, participation). */
+    @GetMapping("/accounts")
+    public List<AccountDto> accounts() {
+        return statisticsService.getAccounts();
     }
 
     @GetMapping("/statistics/export")

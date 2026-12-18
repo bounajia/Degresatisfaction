@@ -26,6 +26,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException ex) {
         String field = ex.getBindingResult().getFieldErrors().isEmpty()
                 ? "" : ex.getBindingResult().getFieldErrors().get(0).getField();
-        return ResponseEntity.badRequest().body(Map.of("error", "VALIDATION_ERROR", "field", field));
+        String code = "email".equals(field) ? "INVALID_EMAIL" : "VALIDATION_ERROR";
+        return ResponseEntity.badRequest().body(Map.of("error", code, "field", field));
     }
 }

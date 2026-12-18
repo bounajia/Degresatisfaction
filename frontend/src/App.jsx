@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage';
 import SurveyPage from './pages/SurveyPage';
 import DashboardPage from './pages/DashboardPage';
 import ResponsesPage from './pages/ResponsesPage';
+import AccountsPage from './pages/AccountsPage';
 
 // Accueil : le questionnaire (public), ou le tableau de bord pour un admin
 function Home() {
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/survey" element={<PublicSurvey />} />
           <Route path="/admin" element={<ProtectedRoute role="ADMIN"><DashboardPage /></ProtectedRoute>} />
           <Route path="/admin/responses" element={<ProtectedRoute role="ADMIN"><ResponsesPage /></ProtectedRoute>} />
+          <Route path="/admin/accounts" element={<ProtectedRoute role="ADMIN"><AccountsPage /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

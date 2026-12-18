@@ -24,6 +24,7 @@ export default function Navbar() {
             <>
               <NavLink to="/admin" end>{t('dashboard')}</NavLink>
               <NavLink to="/admin/responses">{t('responses')}</NavLink>
+              <NavLink to="/admin/accounts">{t('accounts')}</NavLink>
             </>
           )}
         </nav>

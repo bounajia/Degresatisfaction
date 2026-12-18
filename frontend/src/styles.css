@@ -45,7 +45,7 @@ a { color: var(--primary); font-weight: 600; }
 .navbar { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
 .navbar-inner {
   max-width: 1120px; margin: 0 auto; padding: 10px 16px;
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-logo {
@@ -54,9 +54,10 @@ a { color: var(--primary); font-weight: 600; }
 }
 .brand-title { font-weight: 700; font-size: 1.05rem; }
 .brand-sub { font-size: 0.78rem; opacity: 0.8; }
+@media (max-width: 1320px) { .brand-sub { display: none; } } /* place pour les liens admin */
 .nav-links { display: flex; gap: 4px; flex: 1; }
 .nav-links a {
-  color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 8px; opacity: 0.85;
+  color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 8px; opacity: 0.85; white-space: nowrap;
 }
 .nav-links a:hover { background: rgba(255, 255, 255, 0.1); opacity: 1; }
 .nav-links a.active { background: rgba(255, 255, 255, 0.18); opacity: 1; }
@@ -104,7 +105,6 @@ input:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset:
 .page-head { margin-bottom: 20px; }
 .page-head p { margin: 6px 0 0; }
 .page-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.toolbar { display: flex; gap: 8px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .section-title { margin: 32px 0 14px; }
 
@@ -138,7 +138,10 @@ a.btn { text-decoration: none; display: inline-block; }
 .survey-table tr:last-child td { border-bottom: none; }
 .survey-table .col-item { text-align: start; font-weight: 600; }
 .survey-table .col-level { width: 150px; text-align: center; }
-.survey-table tr.row-missing td { background: var(--warn-bg); }
+.optional-hint {
+  margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem;
+  background: var(--primary-soft); color: var(--primary);
+}
 
 .choice {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
@@ -272,4 +275,24 @@ a.btn { text-decoration: none; display: inline-block; }
   .detail-grid { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 1fr 40px; }
   .bar-row .bar-label { grid-column: 1 / -1; }
+}
+
+/* ---------- Réponses (version simple) ---------- */
+.page-head .count { font-size: 1rem; font-weight: 400; }
+.responses-simple .rate-cell { min-width: 150px; width: 22%; }
+.responses-simple .rate-value { display: block; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.responses-simple .comment-cell { max-width: none; white-space: normal; }
+@media (max-width: 640px) {
+  .responses-simple th:nth-child(2), .responses-simple td:nth-child(2) { display: none; }
+  .responses-simple .rate-cell { min-width: 90px; }
+}
+
+/* ---------- Comptes ---------- */
+.role-badge {
+  margin-inline-start: 8px; font-size: 0.7rem; font-weight: 700; padding: 1px 8px; border-radius: 99px;
+  background: var(--primary-soft); color: var(--primary); vertical-align: middle;
+}
+.status-yes { color: var(--primary); font-weight: 600; }
+@media (max-width: 640px) {
+  .hide-mobile { display: none; }
 }

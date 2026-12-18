@@ -64,6 +64,12 @@ public final class StatisticsDtos {
                                      LocalDateTime submittedAt, String comment, LevelCounts counts) {
     }
 
+    /** Un compte vu par l'admin : accès (dernière connexion, nombre) et participation. */
+    public record AccountDto(Long id, String username, String fullName, String role,
+                             LocalDateTime createdAt, LocalDateTime lastLoginAt, int loginCount,
+                             LocalDateTime respondedAt) {
+    }
+
     public record PageDto<T>(List<T> content, int page, int size, long totalElements, int totalPages) {
     }
 }

@@ -43,7 +43,9 @@ export const browserHeaders = () => ({ 'X-Browser-Id': getBrowserId() });
 /** Code d'erreur à traduire avec t(`errors.${code}`) */
 export function errorCode(error) {
   if (!error.response) return 'NETWORK';
-  return error.response.data?.error || 'DEFAULT';
+  const code = error.response.data?.error;
+  // seuls nos codes métier (ex. EMAIL_TAKEN) sont traduits ; les erreurs Spring ("Not Found"…) -> message générique
+  return typeof code === 'string' && /^[A-Z_]+$/.test(code) ? code : 'DEFAULT';
 }
 
 export default api;

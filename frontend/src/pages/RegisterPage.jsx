@@ -8,7 +8,7 @@ export default function RegisterPage() {
   const { user, register } = useAuth();
   const { t } = useLang();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ fullName: '', username: '', password: '' });
+  const [form, setForm] = useState({ fullName: '', email: '', password: '' });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -40,9 +40,9 @@ export default function RegisterPage() {
           <input value={form.fullName} maxLength={120} required onChange={set('fullName')} />
         </label>
         <label className="field">
-          <span>{t('username')}</span>
-          <input value={form.username} minLength={3} maxLength={50} autoComplete="username" required
-            onChange={set('username')} />
+          <span>{t('email')}</span>
+          <input type="email" dir="ltr" value={form.email} maxLength={120} autoComplete="email" required
+            placeholder="exemple@email.com" onChange={set('email')} />
         </label>
         <label className="field">
           <span>{t('password')}</span>

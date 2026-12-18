@@ -8,7 +8,7 @@ export default function LoginPage() {
   const { user, login } = useAuth();
   const { t } = useLang();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +19,7 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const u = await login(form.username, form.password);
+      const u = await login(form.email, form.password);
       navigate(u.role === 'ADMIN' ? '/admin' : '/survey');
     } catch (err) {
       setError(errorCode(err));
@@ -35,9 +35,11 @@ export default function LoginPage() {
         <p className="muted auth-note">{t('adminOrAccount')}</p>
         {error && <div className="alert alert-error">{t(`errors.${error}`)}</div>}
         <label className="field">
-          <span>{t('username')}</span>
-          <input value={form.username} autoComplete="username" required
-            onChange={(e) => setForm({ ...form, username: e.target.value })} />
+          <span>{t('email')}</span>
+          {/* type text : les anciens comptes et "admin" se connectent encore avec leur identifiant */}
+          <input type="text" inputMode="email" dir="ltr" value={form.email} autoComplete="username" required
+            placeholder="exemple@email.com"
+            onChange={(e) => setForm({ ...form, email: e.target.value })} />
         </label>
         <label className="field">
           <span>{t('password')}</span>

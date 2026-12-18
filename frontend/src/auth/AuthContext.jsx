@@ -17,8 +17,8 @@ export function AuthProvider({ children }) {
     return u;
   };
 
-  const login = async (username, password) =>
-    saveSession((await api.post('/auth/login', { username, password })).data);
+  const login = async (email, password) =>
+    saveSession((await api.post('/auth/login', { email, password })).data);
 
   const register = async (form) => saveSession((await api.post('/auth/register', form)).data);
 

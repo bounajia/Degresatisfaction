@@ -74,6 +74,19 @@ public class StatisticsService {
                 result.getTotalElements(), result.getTotalPages());
     }
 
+    /** Tous les comptes, les derniers connectés en premier. */
+    @Transactional(readOnly = true)
+    public List<AccountDto> getAccounts() {
+        Map<Long, java.time.LocalDateTime> responded = new HashMap<>();
+        for (Object[] row : responseRepository.findUserSubmissionDates()) {
+            responded.put((Long) row[0], (java.time.LocalDateTime) row[1]);
+        }
+        return userRepository.findAllByOrderByLastLoginAtDescCreatedAtDesc().stream()
+                .map(u -> new AccountDto(u.getId(), u.getUsername(), u.getFullName(), u.getRole().name(),
+                        u.getCreatedAt(), u.getLastLoginAt(), u.getLoginCount(), responded.get(u.getId())))
+                .toList();
+    }
+
     /** Export CSV (UTF-8 avec BOM pour qu'Excel affiche correctement l'arabe). */
     @Transactional(readOnly = true)
     public String exportCsv() {

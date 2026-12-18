@@ -18,7 +18,7 @@ export default function SurveyPage() {
   const [comment, setComment] = useState('');
   const [submitted, setSubmitted] = useState(null); // réponse envoyée
   const [editing, setEditing] = useState(false);
-  const [showMissing, setShowMissing] = useState(false);
+  const [showEmpty, setShowEmpty] = useState(false); // message « au moins un élément »
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [alreadyAt, setAlreadyAt] = useState(null); // date d'un envoi anonyme précédent depuis ce navigateur
@@ -45,19 +45,32 @@ export default function SurveyPage() {
 
   const allItems = useMemo(() => (categories || []).flatMap((c) => c.items), [categories]);
   const done = allItems.filter((i) => answers[i.id]).length;
-  const missing = allItems.length - done;
+
+  // Les réponses sont facultatives : recliquer sur le choix coché le retire
+  const choose = (itemId, level) => {
+    setShowEmpty(false);
+    setAnswers((a) => {
+      const next = { ...a };
+      if (next[itemId] === level) delete next[itemId];
+      else next[itemId] = level;
+      return next;
+    });
+  };
 
   const submit = async (e) => {
     e.preventDefault();
-    if (missing > 0) {
-      setShowMissing(true);
-      document.querySelector('tr[data-unanswered="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Pas obligatoire de tout remplir, mais au moins un élément doit être évalué
+    if (done === 0) {
+      setShowEmpty(true);
       return;
     }
     setSaving(true);
     setError(null);
     try {
-      const payload = { answers: allItems.map((i) => ({ itemId: i.id, level: answers[i.id] })), comment };
+      const payload = {
+        answers: allItems.filter((i) => answers[i.id]).map((i) => ({ itemId: i.id, level: answers[i.id] })),
+        comment,
+      };
       const res = user
         ? await api.post('/survey', payload)
         : await api.post('/public/survey', payload, { headers: browserHeaders() });
@@ -67,7 +80,7 @@ export default function SurveyPage() {
         setSubmitted(res.data);
       }
       setEditing(false);
-      setShowMissing(false);
+      setShowEmpty(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       const code = errorCode(err);
@@ -126,6 +139,7 @@ export default function SurveyPage() {
       <div className="page-head">
         <h1>{user ? t('welcome', { name: user.fullName }) : t('surveyTitleAnon')}</h1>
         <p className="muted">{user ? t('surveyIntro') : t('surveyIntroAnon')}</p>
+        <p className="optional-hint">{t('optionalHint')}</p>
         {!user && (
           <p className="account-hint muted">
             {t('accountHint')} <Link to="/register">{t('accountHintLink')}</Link>
@@ -152,15 +166,15 @@ export default function SurveyPage() {
               {cat.items.map((item) => {
                 const unanswered = !answers[item.id];
                 return (
-                  <tr key={item.id} data-unanswered={unanswered}
-                    className={showMissing && unanswered ? 'row-missing' : ''}>
+                  <tr key={item.id} className={unanswered ? '' : 'answered'}>
                     <td className="col-item">{name(item)}</td>
                     {SURVEY_ORDER.map((l) => (
                       <td key={l} className="col-level">
                         <label className={`choice lvl-${LEVELS[l].key} ${answers[item.id] === l ? 'checked' : ''}`}>
                           <input type="radio" name={`item-${item.id}`} value={l}
                             checked={answers[item.id] === l}
-                            onChange={() => setAnswers({ ...answers, [item.id]: l })}
+                            onClick={() => choose(item.id, l)}
+                            onChange={() => {}}
                             aria-label={`${name(item)} : ${t(LEVELS[l].labelKey)}`} />
                           <span className="choice-mark" aria-hidden="true" />
                           <span className="choice-text">{t(LEVELS[l].labelKey)}</span>
@@ -183,7 +197,7 @@ export default function SurveyPage() {
         </label>
       </section>
 
-      {showMissing && missing > 0 && <div className="alert alert-warn">{t('missingAnswers', { count: missing })}</div>}
+      {showEmpty && <div className="alert alert-warn">{t('atLeastOne')}</div>}
       {error && <div className="alert alert-error">{t(`errors.${error}`)}</div>}
 
       <div className="survey-actions">

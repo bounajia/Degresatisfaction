@@ -1,4 +1,4 @@
-# قياس رضى المواطن — Mesure de la satisfaction des citoyens
+# قياس رضا المواطن(ة) — Mesure de la satisfaction des citoyens
 
 Application web bilingue (arabe / français) : **Spring Boot 3 (Java 17)** + **React 18 (Vite)**.
 
@@ -36,7 +36,7 @@ Comptes créés au premier démarrage :
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
-| Administrateur | `admin` | `admin123` |
+| Administrateur | `admin@commune.ma` | `admin123` |
 | Citoyens de test | `citoyen1` … `citoyen5` | `test1234` |
 
 **Données de test** : quand la base ne contient encore aucune réponse, l'application crée les 5 comptes de test (chacun avec sa réponse) et 60 réponses anonymes, réparties sur les 30 derniers jours.

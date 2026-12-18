@@ -15,6 +15,11 @@ public interface SurveyResponseRepository extends JpaRepository<SurveyResponse, 
 
     long countByUserIsNull();
 
+    /** Lignes [userId, submittedAt] des réponses liées à un compte. */
+    @org.springframework.data.jpa.repository.Query(
+            "select r.user.id, r.submittedAt from SurveyResponse r where r.user is not null")
+    java.util.List<Object[]> findUserSubmissionDates();
+
     Optional<SurveyResponse> findByBrowserId(String browserId);
 
     @EntityGraph(attributePaths = {"user"})

@@ -45,14 +45,30 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         allowAnonymousResponses();
+        widenUsernameColumn();
         if (!userRepository.existsByUsername(adminUsername)) {
-            userRepository.save(new AppUser(adminUsername, passwordEncoder.encode(adminPassword),
-                    "Administrateur", Role.ADMIN));
-            log.info("Compte administrateur créé : {}", adminUsername);
+            renameOldAdminOrCreate();
         }
         if (categoryRepository.count() == 0) {
             seedCategories();
             log.info("Axes d'évaluation initialisés");
+        }
+    }
+
+    /**
+     * Ancien compte admin ("admin") -> on lui donne l'identifiant configuré (ex. admin@commune.ma)
+     * en gardant son mot de passe ; sinon on crée le compte admin.
+     */
+    private void renameOldAdminOrCreate() {
+        var old = userRepository.findByUsername("admin").filter(u -> u.getRole() == Role.ADMIN);
+        if (old.isPresent()) {
+            old.get().setUsername(adminUsername);
+            userRepository.save(old.get());
+            log.info("Compte administrateur renommé : admin -> {}", adminUsername);
+        } else {
+            userRepository.save(new AppUser(adminUsername, passwordEncoder.encode(adminPassword),
+                    "Administrateur", Role.ADMIN));
+            log.info("Compte administrateur créé : {}", adminUsername);
         }
     }
 
@@ -65,6 +81,15 @@ public class DataInitializer implements CommandLineRunner {
             jdbc.execute("ALTER TABLE survey_responses MODIFY user_id BIGINT NULL");
         } catch (Exception e) {
             log.debug("Colonne user_id déjà facultative ou table absente : {}", e.getMessage());
+        }
+    }
+
+    /** Les emails peuvent dépasser 50 caractères : on élargit la colonne des bases existantes. */
+    private void widenUsernameColumn() {
+        try {
+            jdbc.execute("ALTER TABLE app_users MODIFY username VARCHAR(120) NOT NULL");
+        } catch (Exception e) {
+            log.debug("Colonne username non modifiée : {}", e.getMessage());
         }
     }
 

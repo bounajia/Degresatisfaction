@@ -21,16 +21,6 @@ export default function DashboardPage() {
 
   useEffect(load, [load]);
 
-  const exportCsv = async () => {
-    const res = await api.get('/admin/statistics/export', { responseType: 'blob' });
-    const url = URL.createObjectURL(res.data);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'statistiques-satisfaction.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   if (error) return <div className="alert alert-error">{t(`errors.${error}`)}</div>;
   if (!stats) return <p className="muted">{t('loading')}</p>;
 
@@ -38,12 +28,8 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard">
-      <div className="page-head page-head-row">
+      <div className="page-head">
         <h1>{t('dashboard')}</h1>
-        <div className="toolbar">
-          <button className="btn btn-outline" onClick={load}>{t('refresh')}</button>
-          <button className="btn btn-primary" onClick={exportCsv}>{t('exportCsv')}</button>
-        </div>
       </div>
 
       <div className="card summary">
