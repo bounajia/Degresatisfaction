@@ -1,4 +1,4 @@
-# قياس رضا المواطن(ة) — Mesure de la satisfaction des citoyens
+# قياس رضا المواطن(ة) — Mesure de la satisfaction des citoyen(ne)s
 
 Application web bilingue (arabe / français) : **Spring Boot 3 (Java 17)** + **React 18 (Vite)**.
 

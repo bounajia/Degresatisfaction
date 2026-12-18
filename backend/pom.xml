@@ -15,7 +15,7 @@
     <artifactId>satisfaction-citoyen</artifactId>
     <version>1.0.0</version>
     <name>satisfaction-citoyen</name>
-    <description>Mesure de la satisfaction des citoyens - قياس رضا المواطن(ة)</description>
+    <description>Mesure de la satisfaction des citoyen(ne)s - قياس رضا المواطن(ة)</description>
 
     <properties>
         <java.version>17</java.version>

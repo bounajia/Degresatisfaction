@@ -87,7 +87,7 @@ const translations = {
     },
   },
   fr: {
-    appTitle: 'Mesure de la satisfaction des citoyens',
+    appTitle: 'Mesure de la satisfaction des citoyen(ne)s',
     appSubtitle: 'Questionnaire d’évaluation des services et infrastructures communaux',
     login: 'Se connecter',
     logout: 'Déconnexion',
