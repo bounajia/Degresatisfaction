@@ -28,24 +28,30 @@ public class DataInitializer implements CommandLineRunner {
     private final JdbcTemplate jdbc;
     private final String adminUsername;
     private final String adminPassword;
+    private final boolean mysql;
 
     public DataInitializer(AppUserRepository userRepository, CategoryRepository categoryRepository,
                            PasswordEncoder passwordEncoder, JdbcTemplate jdbc,
                            @Value("${app.admin.username}") String adminUsername,
-                           @Value("${app.admin.password}") String adminPassword) {
+                           @Value("${app.admin.password}") String adminPassword,
+                           @Value("${spring.datasource.url}") String dbUrl) {
         this.userRepository = userRepository;
         this.categoryRepository = categoryRepository;
         this.passwordEncoder = passwordEncoder;
         this.jdbc = jdbc;
         this.adminUsername = adminUsername;
         this.adminPassword = adminPassword;
+        this.mysql = dbUrl.startsWith("jdbc:mysql") || dbUrl.startsWith("jdbc:mariadb");
     }
 
     @Override
     @Transactional
     public void run(String... args) {
-        allowAnonymousResponses();
-        widenUsernameColumn();
+        // Corrections d'anciennes bases MySQL (syntaxe MySQL) : inutiles sur PostgreSQL / Neon
+        if (mysql) {
+            allowAnonymousResponses();
+            widenUsernameColumn();
+        }
         if (!userRepository.existsByUsername(adminUsername)) {
             renameOldAdminOrCreate();
         }

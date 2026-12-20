@@ -1,0 +1,13 @@
+# Dépendances et compilations
+node_modules/
+frontend/dist/
+backend/target/
+
+# Anciennes bases H2 locales
+data/
+backend/data/
+
+# Variables d'environnement locales
+.env
+.env.local
+frontend/.env.local

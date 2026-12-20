@@ -65,3 +65,27 @@ Ouvrir http://localhost:5173 : le questionnaire s'affiche directement, sans conn
 | GET | `/api/admin/statistics/export` (CSV) | ADMIN |
 
 Les axes et leurs éléments sont créés dans `backend/src/main/java/ma/commune/satisfaction/config/DataInitializer.java`. Ils ne sont créés que si la table `categories` est vide : pour les changer, modifiez ce fichier, puis videz les tables `answers`, `survey_responses`, `items` et `categories` (ou supprimez la base dans phpMyAdmin).
+
+## Mise en ligne
+
+Vercel n'héberge que le **frontend** (React). Le **backend** (Spring Boot) et la base **MySQL** doivent être hébergés ailleurs, puis le frontend doit connaître l'adresse du backend.
+
+### 1. Base MySQL en ligne (ex. Aiven, gratuit)
+Créez un service MySQL et notez l'hôte, le port, l'utilisateur et le mot de passe.
+
+### 2. Backend (ex. Render, gratuit, avec le `backend/Dockerfile`)
+New → Web Service → ce dépôt GitHub → Root Directory `backend`, Runtime **Docker**. Variables d'environnement :
+
+| Variable | Exemple |
+|---|---|
+| `DB_URL` | `jdbc:mysql://HOTE:PORT/defaultdb?sslMode=REQUIRED` |
+| `DB_USERNAME` / `DB_PASSWORD` | fournis par l'hébergeur MySQL |
+| `JWT_SECRET` | une longue chaîne Base64 secrète (différente de celle du dépôt) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | compte admin créé au 1er démarrage |
+
+Les sites `https://*.vercel.app` sont déjà autorisés (CORS). Pour un autre domaine : `CORS_ORIGINS`.
+Vérification : `https://VOTRE-BACKEND/api/public/categories` doit afficher les axes en JSON.
+
+### 3. Frontend (Vercel)
+Root Directory `frontend`. Variable d'environnement `VITE_API_URL` = adresse du backend (ex. `https://votre-backend.onrender.com`, sans `/api`), puis **Redeploy**.
+`frontend/vercel.json` permet de recharger les pages (`/survey`, `/admin`…) sans erreur 404.

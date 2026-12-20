@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+// Adresse du backend :
+// - en local, vide : Vite redirige /api vers Spring Boot (voir vite.config.js)
+// - en ligne (Vercel), VITE_API_URL = adresse publique du backend, ex. https://mon-backend.onrender.com
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const api = axios.create({ baseURL: `${API_URL}/api` });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
@@ -43,6 +47,8 @@ export const browserHeaders = () => ({ 'X-Browser-Id': getBrowserId() });
 /** Code d'erreur à traduire avec t(`errors.${code}`) */
 export function errorCode(error) {
   if (!error.response) return 'NETWORK';
+  // réponse qui n'est pas du JSON (ex. page 404 de Vercel) : le backend n'est pas joignable
+  if (typeof error.response.data !== 'object' || error.response.data === null) return 'NETWORK';
   const code = error.response.data?.error;
   // seuls nos codes métier (ex. EMAIL_TAKEN) sont traduits ; les erreurs Spring ("Not Found"…) -> message générique
   return typeof code === 'string' && /^[A-Z_]+$/.test(code) ? code : 'DEFAULT';
