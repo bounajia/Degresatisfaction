@@ -68,6 +68,10 @@ const translations = {
     notAnswered: 'لم يُجب بعد',
     satisfactionCol: 'نسبة الرضا',
     remark: 'ملاحظات',
+    viewDetails: 'عرض التفاصيل',
+    hideDetails: 'إخفاء التفاصيل',
+    answeredCount: '{n} من {total} عنصر',
+    noAnswerItem: 'بدون جواب',
     noComment: '—',
     previous: 'السابق',
     next: 'التالي',
@@ -76,6 +80,7 @@ const translations = {
     // erreurs
     errors: {
       BAD_CREDENTIALS: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+      RESPONSE_NOT_FOUND: 'هذا الجواب غير موجود.',
       EMAIL_TAKEN: 'هذا البريد الإلكتروني مستعمل بالفعل.',
       INVALID_EMAIL: 'البريد الإلكتروني غير صالح.',
       VALIDATION_ERROR: 'المرجو التحقق من المعلومات المدخلة.',
@@ -153,6 +158,10 @@ const translations = {
     notAnswered: 'Pas encore répondu',
     satisfactionCol: 'Satisfaction',
     remark: 'Remarque',
+    viewDetails: 'Voir le détail',
+    hideDetails: 'Masquer le détail',
+    answeredCount: '{n} élément(s) sur {total}',
+    noAnswerItem: 'Sans réponse',
     noComment: '—',
     previous: 'Précédent',
     next: 'Suivant',
@@ -160,6 +169,7 @@ const translations = {
     chartTable: 'Tableau des données',
     errors: {
       BAD_CREDENTIALS: 'Email ou mot de passe incorrect.',
+      RESPONSE_NOT_FOUND: 'Cette réponse n\'existe pas.',
       EMAIL_TAKEN: 'Cet email est déjà utilisé.',
       INVALID_EMAIL: 'Adresse email invalide.',
       VALIDATION_ERROR: 'Veuillez vérifier les informations saisies.',

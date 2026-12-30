@@ -72,4 +72,10 @@ public final class StatisticsDtos {
 
     public record PageDto<T>(List<T> content, int page, int size, long totalElements, int totalPages) {
     }
+
+    /** Détail d'un questionnaire : le degré choisi pour chaque élément (les éléments non répondus sont absents). */
+    public record ResponseDetailDto(Long id, boolean anonymous, String fullName, String username,
+                                    LocalDateTime submittedAt, String comment,
+                                    List<SurveyDtos.AnswerDto> answers) {
+    }
 }

@@ -13,4 +13,5 @@ WORKDIR /app
 COPY --from=build /app/target/satisfaction-citoyen-1.0.0.jar app.jar
 # L'hébergeur fournit PORT ; l'application l'utilise (voir application.properties)
 EXPOSE 8090
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Mémoire limitée pour tenir dans les offres gratuites (512 Mo)
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-XX:+UseSerialGC", "-Xss512k", "-jar", "app.jar"]

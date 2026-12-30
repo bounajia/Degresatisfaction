@@ -37,7 +37,7 @@ Comptes créés au premier démarrage :
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
 | Administrateur | `admin@commune.ma` | `admin123` |
-| Citoyens de test | `citoyen1` … `citoyen5` | `test1234` |
+| Citoyens de test | `citoyen1@test.ma` … `citoyen5@test.ma` | `test1234` |
 
 **Données de test** : quand la base ne contient encore aucune réponse, l'application crée les 5 comptes de test (chacun avec sa réponse) et 60 réponses anonymes, réparties sur les 30 derniers jours.
 En production, mettez `app.demo-data=false` dans `application.properties`.

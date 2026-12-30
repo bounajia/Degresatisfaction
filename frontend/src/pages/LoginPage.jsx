@@ -31,6 +31,7 @@ export default function LoginPage() {
   return (
     <div className="auth-wrap">
       <form className="card auth-card" onSubmit={submit}>
+        <img className="auth-logo" src="/logo-settat.png" alt="Ville de Settat - مدينة سطات" />
         <h1>{t('login')}</h1>
         <p className="muted auth-note">{t('adminOrAccount')}</p>
         {error && <div className="alert alert-error">{t(`errors.${error}`)}</div>}

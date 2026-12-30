@@ -34,11 +34,11 @@ public class DemoDataInitializer implements CommandLineRunner {
     public static final String DEMO_PASSWORD = "test1234";
 
     private static final String[][] DEMO_CITIZENS = {
-            {"citoyen1", "محمد العلوي"},
-            {"citoyen2", "فاطمة الزهراء بناني"},
-            {"citoyen3", "Youssef El Amrani"},
-            {"citoyen4", "خديجة الإدريسي"},
-            {"citoyen5", "Karim Tazi"},
+            {"citoyen1@test.ma", "محمد العلوي"},
+            {"citoyen2@test.ma", "فاطمة الزهراء بناني"},
+            {"citoyen3@test.ma", "Youssef El Amrani"},
+            {"citoyen4@test.ma", "خديجة الإدريسي"},
+            {"citoyen5@test.ma", "Karim Tazi"},
     };
 
     /** Probabilité [satisfait, moyennement] par axe : donne des résultats variés et réalistes. */
@@ -76,8 +76,8 @@ public class DemoDataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (responseRepository.count() > 0) {
-            return; // ne jamais écraser de vraies données
+        if (userRepository.existsByUsername(DEMO_CITIZENS[0][0])) {
+            return; // données de test déjà ajoutées (les vraies réponses sont gardées)
         }
         Random random = new Random(2026); // graine fixe : mêmes données à chaque fois
         List<Category> categories = categoryRepository.findAllByOrderByDisplayOrderAsc();

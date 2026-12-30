@@ -10,8 +10,11 @@ import ma.commune.satisfaction.repository.AnswerRepository;
 import ma.commune.satisfaction.repository.AppUserRepository;
 import ma.commune.satisfaction.repository.CategoryRepository;
 import ma.commune.satisfaction.repository.SurveyResponseRepository;
+import ma.commune.satisfaction.dto.SurveyDtos.AnswerDto;
+import ma.commune.satisfaction.exception.ApiException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -72,6 +75,20 @@ public class StatisticsService {
                 .toList();
         return new PageDto<>(content, result.getNumber(), result.getSize(),
                 result.getTotalElements(), result.getTotalPages());
+    }
+
+    /** Détail d'un questionnaire reçu. */
+    @Transactional(readOnly = true)
+    public ResponseDetailDto getResponseDetail(Long id) {
+        SurveyResponse r = responseRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "RESPONSE_NOT_FOUND"));
+        List<AnswerDto> answers = r.getAnswers().stream()
+                .map(a -> new AnswerDto(a.getItem().getId(), a.getLevel()))
+                .toList();
+        return new ResponseDetailDto(r.getId(), r.isAnonymous(),
+                r.isAnonymous() ? null : r.getUser().getFullName(),
+                r.isAnonymous() ? null : r.getUser().getUsername(),
+                r.getSubmittedAt(), r.getComment(), answers);
     }
 
     /** Tous les comptes, les derniers connectés en premier. */

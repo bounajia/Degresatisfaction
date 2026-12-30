@@ -14,7 +14,14 @@ api.interceptors.request.use((config) => {
 
 // jeton expiré ou invalide -> retour à la page de connexion
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    // une page HTML au lieu du JSON (ex. Vercel renvoie index.html quand VITE_API_URL manque) :
+    // le backend n'est pas joint -> erreur « réseau » plutôt qu'un plantage de la page
+    if (String(res.headers?.['content-type'] || '').includes('text/html')) {
+      return Promise.reject(Object.assign(new Error('Backend injoignable (réponse HTML)'), { config: res.config }));
+    }
+    return res;
+  },
   (error) => {
     if (error.response?.status === 401 && !error.config.url.startsWith('/auth/')) {
       localStorage.removeItem('token');

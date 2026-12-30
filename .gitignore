@@ -11,3 +11,6 @@ backend/data/
 .env
 .env.local
 frontend/.env.local
+
+# Variables avec secrets (jamais sur GitHub)
+frontend/vercel.env

@@ -11,7 +11,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <div className="brand">
-          <span className="brand-logo" aria-hidden="true">✓</span>
+          <img className="brand-logo" src="/logo-settat.png" alt="Ville de Settat - مدينة سطات" />
           <div>
             <div className="brand-title">{t('appTitle')}</div>
             <div className="brand-sub">{t('appSubtitle')}</div>
